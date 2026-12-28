@@ -1,9 +1,6 @@
-local augroup = vim.api.nvim_create_augroup("UserConfig", { clear = true })
-local auto = vim.api.nvim_create_autocmd
 
-
-auto("TextYankPost", { 
-  group = autgroup, 
+vim.api.nvim_create_autocmd("TextYankPost", { 
+  group = vim.api.nvim_create_augroup("kickstart-highlight-yank", {clear = true}),
   callback = function() 
     vim.highlight.on_yank() 
   end
