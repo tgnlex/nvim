@@ -46,6 +46,12 @@ vim.lsp.config['intelephense'] = {
   root_markers = { 'composer.json', '.git' },
 }
 
+vim.lsp.config['perlnavigator'] = {
+  cmd = { 'perlnavigator' },
+  filetypes = { 'perl' },
+  root_markers = { 'Makefile.PL', 'Build.PL', 'cpanfile', '.git' }
+}
+
 vim.lsp.config['awk_ls'] = {
   cmd = { 'awk-language-server' },
   filetypes = { 'awk' },
@@ -66,6 +72,26 @@ vim.lsp.config['cssls'] = {
   },
 }
 
+vim.lsp.config['html'] = {
+  cmd = { 'vscode-html-language-server', '--stdio' },
+  filetypes = { 'html', 'templ' },
+  root_markers = { 'package.json', '.git' },
+  init_options = {
+    configurationSelect = { 'html', 'css', 'javascript' },
+    embeddedLanguages = {
+      css = true,
+      javascript = true,
+    },
+    provideFormatter = true,
+  }
+}
+
+vim.lsp.config['v_analyzer'] = {
+  cmd = { 'v-analyzer' },
+  filetypes = { 'v', 'vsh', 'vv' },
+  root_markers = { 'v.mod', '.git' },
+}
+
 vim.lsp.enable({'clangd'})
 vim.lsp.enable({'pyright'})
 vim.lsp.enable({'bash_ls'})
@@ -74,7 +100,9 @@ vim.lsp.enable({'ts_ls'})
 vim.lsp.enable({'rust_analyzer'})
 vim.lsp.enable({'intelephense'})
 vim.lsp.enable({'awk_ls'})
-
+vim.lsp.enable({'cssls'})
+vim.lsp.enable({'html'})
+vim.lsp.enable({'v_analyzer'})
 vim.o.autocomplete = true
 vim.opt.completeopt = {'menuone', 'noselect'}
 
