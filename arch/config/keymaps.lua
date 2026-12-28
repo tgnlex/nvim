@@ -37,7 +37,9 @@ set("n", "<C-Right>", ":vertical resize +2<CR>", {desc = "Increase window width"
 set("n", "<TAB>", ":bn<CR>")
 set("n", "<S-TAB>", ":bp<CR>")
 set("n", "<leader>bd", ":bd<CR>")
-
+-- LUA --
+set("n", "<leader><leader>x", "<cmd>soource %<CR>")
+set("n", "<leader>x", ":lua <CR>")
 -- ################# --
 -- # TERMINAL MODE # --
 -- ################# --
