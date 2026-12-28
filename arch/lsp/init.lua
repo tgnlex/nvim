@@ -26,7 +26,7 @@ vim.lsp.config['pyright'] = {
 
 vim.lsp.config['typescript-language-server'] = {
   cmd = { 'typescript-language-server' },
-  filetypes = { 'py' }
+  filetypes = { 'ts', 'tsx' }
 }
 
 vim.lsp.enable({'clangd'})
